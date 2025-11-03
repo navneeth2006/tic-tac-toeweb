@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tic Tac Toe</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Particle canvas -->
+  <canvas id="bg-canvas" class="bg-canvas"></canvas>
+
+  <div class="ui-shell">
+    <header class="topbar">
+      <div class="title">Tic Tac Toe</div>
+
+      <div class="controls">
+        <label class="switch">
+          <select id="mode-select" title="Choose game mode">
+            <option value="ai">Play vs AI</option>
+            <option value="p2">2 Player</option>
+          </select>
+        </label>
+
+        <div class="toggle-wrap">
+          <span class="tiny">Mode</span>
+          <button id="perf-btn" class="seg-btn active">Performance</button>
+          <button id="dopa-btn" class="seg-btn">Dopamine</button>
+        </div>
+
+        <button id="hint-btn" class="action subtle">Coach</button>
+        <button id="reset-btn" class="action">New Game</button>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="board-area">
+        <div id="board" class="board" role="grid" aria-label="Tic Tac Toe board"></div>
+        <div id="fx" class="fx"></div>
+      </section>
+
+      <aside class="sidebar">
+        <div class="score card">
+          <div class="score-row">
+            <div class="label">You <small>(X)</small></div>
+            <div id="score-human" class="value">0</div>
+          </div>
+          <div class="score-row">
+            <div class="label">AI / Player 2 <small>(O)</small></div>
+            <div id="score-ai" class="value">0</div>
+          </div>
+        </div>
+
+        <div id="status" class="status card">Select a mode to start</div>
+
+        <div class="footer-note">Built by Navneeth • Portfolio-ready</div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

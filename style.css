@@ -1,0 +1,78 @@
+/* Neon Dopamine Tic Tac Toe - Dark theme (cyan & magenta) */
+/* Drop into same folder as index.html and script.js */
+
+:root{
+  --bg1:#06060a;
+  --bg2:#081226;
+  --glass: rgba(255,255,255,0.03);
+  --muted: #9fb0c8;
+  --cyan: #00f0ff;
+  --mag: #ff2fa1;
+  --glass-border: rgba(255,255,255,0.04);
+}
+
+/* reset */
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:Inter,Segoe UI,system-ui,Roboto,Arial;background:linear-gradient(180deg,var(--bg1),var(--bg2));color:#e9f8ff; -webkit-font-smoothing:antialiased}
+.bg-canvas{position:fixed;inset:0;z-index:0;pointer-events:none}
+
+/* shell */
+.ui-shell{position:relative;z-index:4;max-width:1080px;margin:28px auto;padding:20px}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;gap:12px}
+.title{font-size:20px;font-weight:700;display:flex;align-items:center;gap:10px}
+.title::before{content:"";width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--cyan),var(--mag));display:inline-block;box-shadow:0 10px 30px rgba(0,240,255,0.06),0 6px 18px rgba(255,47,161,0.04)}
+
+.controls{display:flex;align-items:center;gap:10px}
+
+/* selects and buttons */
+select#mode-select{background:var(--glass);border:1px solid var(--glass-border);padding:8px 10px;border-radius:10px;color:inherit}
+.toggle-wrap{display:flex;align-items:center;gap:6px;padding:6px;background:transparent;border-radius:10px}
+.tiny{font-size:11px;color:var(--muted);margin-right:6px}
+.seg-btn{padding:8px 10px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--muted);cursor:pointer}
+.seg-btn.active{background:linear-gradient(90deg,var(--cyan),var(--mag));color:#021;box-shadow:0 10px 30px rgba(0,240,255,0.06)}
+.action{padding:8px 12px;border-radius:10px;border:none;background:linear-gradient(90deg,var(--cyan),var(--mag));color:#021;font-weight:600;cursor:pointer;box-shadow:0 12px 30px rgba(0,240,255,0.06)}
+.action.subtle{background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--muted);}
+
+/* layout */
+.main{display:grid;grid-template-columns:1fr 300px;gap:20px;align-items:start}
+.board-area{display:flex;justify-content:center;align-items:center;padding:18px;border-radius:14px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));box-shadow:inset 0 1px 0 rgba(255,255,255,0.02)}
+.board{width:min(520px,86vw);height:min(520px,86vw);display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:18px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.015), transparent)}
+.fx{position:absolute;pointer-events:none}
+
+/* cell */
+.cell{
+  background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:64px;cursor:pointer;user-select:none;transition:transform .12s, box-shadow .12s, background .12s;border:1px solid rgba(255,255,255,0.02);
+  box-shadow: 0 12px 28px rgba(2,6,23,0.6);
+}
+.cell.empty:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(0,240,255,0.05)}
+.cell .mark{display:inline-block;transform:scale(0);opacity:0;transition:transform .18s ease, opacity .18s ease}
+.cell.x .mark{color:var(--cyan);text-shadow:0 0 22px rgba(0,240,255,0.14)}
+.cell.o .mark{color:var(--mag);text-shadow:0 0 22px rgba(255,47,161,0.14)}
+.cell.x .mark.show, .cell.o .mark.show{transform:scale(1);opacity:1}
+
+/* sidebar */
+.sidebar{display:flex;flex-direction:column;gap:14px}
+.card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,0.02)}
+.score-row{display:flex;justify-content:space-between;align-items:center;font-weight:700;padding:8px 0}
+.value{font-size:20px;color:var(--muted)}
+
+/* status */
+.status{font-size:14px;text-align:center;padding:10px;border-radius:10px;color:var(--muted)}
+
+/* footer note */
+.footer-note{font-size:12px;color:var(--muted);text-align:center;margin-top:10px}
+
+/* win glow */
+.win-glow{
+  position:absolute;inset:0;border-radius:12px;pointer-events:none;mix-blend-mode:screen;opacity:0;transition:opacity .45s;
+  box-shadow:0 0 120px rgba(0,240,255,0.09), inset 0 0 60px rgba(255,47,161,0.03);
+}
+
+/* responsive */
+@media (max-width:920px){
+  .main{grid-template-columns:1fr}
+  .sidebar{order:2}
+  .board-area{order:1}
+  .controls{gap:6px}
+  .title::before{display:none}
+}
